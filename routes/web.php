@@ -3,11 +3,15 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\HomeController;
 
-Route::get('/', function () {
-    $products = App\Models\Product::where('is_active', true)->get();
-    return view('welcome', compact('products'));
-});
+// Route::get('/', function () {
+//     $products = App\Models\Product::where('is_active', true)->get();
+//     return view('welcome', compact('products'));
+// });
+
+Route::get("/", [HomeController::class,"index"])->name("home");
+Route::get('/old',[HomeController::class,'old'])->name('old-home');
 
 // Dashboard Route (Protected by auth middleware)
 Route::middleware(['auth'])->group(function () {

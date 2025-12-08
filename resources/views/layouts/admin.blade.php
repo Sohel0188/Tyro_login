@@ -143,6 +143,23 @@
             animation: pulse-slow 3s ease-in-out infinite;
         }
 
+        /* User Dropdown - Highest Z-Index to appear above everything */
+        .user-dropdown-container {
+            position: relative;
+            z-index: 99999 !important;
+        }
+
+        .dropdown-menu-header {
+            position: absolute !important;
+            z-index: 999999 !important;
+        }
+
+        /* Navigation Bar - High Z-Index */
+        nav.glass-effect {
+            position: relative !important;
+            z-index: 9999 !important;
+        }
+
         /* DataTables White Text Styling */
         #ordersTable tbody tr,
         #productsTable tbody tr {
@@ -440,7 +457,7 @@
             <!-- Modern Top Navigation with Glass Effect -->
             <nav class="glass-effect shadow-lg">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div class="flex justify-between h-16">
+                    <div class="flex justify-between items-center h-16 w-full">
                         <!-- Mobile Hamburger & Logo -->
                         <div class="flex items-center md:hidden space-x-3">
                             <button onclick="toggleMobileSidebar()" 
@@ -453,13 +470,16 @@
                             <h1 class="text-lg font-bold gradient-text">{{ config('app.name') }}</h1>
                         </div>
 
-                        <!-- Right Side Menu -->
-                        <div class="flex items-center space-x-4 md:space-x-6 ml-auto">
+                        <!-- Spacer for desktop (pushes user menu to right) -->
+                        <div class="flex-1 hidden md:block"></div>
+
+                        <!-- User Menu (Right Side) -->
+                        <div class="flex items-center space-x-4 md:space-x-6">
                             <!-- Notifications -->
                            
 
                             <!-- User Dropdown -->
-                            <div x-data="{ open: false }" class="relative">
+                            <div x-data="{ open: false }" class="user-dropdown-container">
                                 <button @click="open = !open"
                                     class="flex items-center space-x-3 text-gray-700 hover:text-purple-600 transition duration-200">
                                     <div
@@ -472,8 +492,8 @@
 
                                 <!-- Dropdown Menu -->
                                 <div x-show="open" @click.away="open = false" x-transition
-                                    class="absolute right-0 mt-2 w-48  dropdown-menu-header bg-white rounded-lg shadow-xl py-2 z-500"
-                                     style="z-index: 99999!important">
+                                    class="dropdown-menu-header bg-white rounded-lg shadow-2xl py-2 w-48"
+                                     style="position: absolute !important; right: 0 !important; margin-top: 0.5rem !important; z-index: 999999 !important;">
                                     <a href="{{ route('profile.index') }}"
                                         class="flex items-center space-x-2 px-4 py-2 text-gray-700 hover:bg-purple-50 hover:text-purple-600 transition duration-200">
                                         <i class="fas fa-user-circle w-5"></i>
