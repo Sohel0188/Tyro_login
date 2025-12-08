@@ -9,14 +9,22 @@ use Illuminate\Support\Facades\DB;
 
 class OrderController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        return view('orders.index');
+        $status = $request->get('status', 'all');
+        return view('orders.index', compact('status'));
     }
 
-    public function getData()
+    public function getData(Request $request)
     {
-        $orders = Order::latest()->get();
+        $query = Order::latest();
+
+        // Filter by status if provided
+        if ($request->has('status') && $request->status != 'all') {
+            $query->where('status', $request->status);
+        }
+
+        $orders = $query->get();
         return response()->json(['data' => $orders]);
     }
 

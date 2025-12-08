@@ -1,40 +1,64 @@
 @extends('layouts.admin')
 
 @section('content')
-    <div class="bg-white shadow rounded-lg p-6">
-        <div class="flex justify-between items-center mb-4">
-            <h2 class="text-2xl font-bold text-gray-900">Products</h2>
-            <button onclick="openModal()" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
-                Add Product
+    <!-- Page Header -->
+    <div class="mb-8">
+        <div class="page-header flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+            <div>
+                <h2 class="text-5xl font-bold text-white drop-shadow-lg">Products Management</h2>
+                <p class="text-white text-opacity-90 mt-2 flex items-center text-lg">
+                    <i class="fas fa-box mr-2"></i>
+                    Manage your product inventory
+                </p>
+            </div>
+            <button onclick="openModal()" class="vibrant-card px-6 py-3 rounded-xl hover-lift transition duration-200 flex items-center space-x-2">
+                <i class="fas fa-plus-circle text-white"></i>
+                <span class="text-white font-semibold">Add Product</span>
             </button>
         </div>
+    </div>
 
-        <!-- Table -->
-        <div class="overflow-x-auto">
-            <table id="productsTable" class="min-w-full divide-y divide-gray-200">
-                <thead class="bg-gray-50">
-                    <tr>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">ID</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Image
+    <!-- Products Table Card -->
+    <div class="vibrant-card rounded-2xl p-4 md:p-6 hover-lift">
+        <div class="table-container overflow-x-auto">
+            <table id="productsTable" class="min-w-full divide-y divide-white divide-opacity-10">
+                <thead>
+                    <tr class="border-b border-white border-opacity-10">
+                        <th class="px-6 py-4 text-left text-xs font-semibold text-white uppercase tracking-wider">
+                            <i class="fas fa-hashtag mr-1"></i> ID
                         </th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Name</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Size</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                            Description</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Price
+                        <th class="px-6 py-4 text-left text-xs font-semibold text-white uppercase tracking-wider">
+                            <i class="fas fa-image mr-1"></i> Image
                         </th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status
+                        <th class="px-6 py-4 text-left text-xs font-semibold text-white uppercase tracking-wider">
+                            <i class="fas fa-tag mr-1"></i> Name
                         </th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Default</th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody class="bg-white divide-y divide-gray-200">
-                        <!-- DataTables will populate this -->
-                    </tbody>
-                </table>
-            </div>
+                        <th class="px-6 py-4 text-left text-xs font-semibold text-white uppercase tracking-wider">
+                            <i class="fas fa-ruler mr-1"></i> Size
+                        </th>
+                        <th class="px-6 py-4 text-left text-xs font-semibold text-white uppercase tracking-wider">
+                            <i class="fas fa-align-left mr-1"></i> Description
+                        </th>
+                        <th class="px-6 py-4 text-left text-xs font-semibold text-white uppercase tracking-wider">
+                            <i class="fas fa-money-bill mr-1"></i> Price
+                        </th>
+                        <th class="px-6 py-4 text-left text-xs font-semibold text-white uppercase tracking-wider">
+                            <i class="fas fa-toggle-on mr-1"></i> Status
+                        </th>
+                        <th class="px-6 py-4 text-left text-xs font-semibold text-white uppercase tracking-wider">
+                            <i class="fas fa-star mr-1"></i> Default
+                        </th>
+                        <th class="px-6 py-4 text-left text-xs font-semibold text-white uppercase tracking-wider">
+                            <i class="fas fa-cog mr-1"></i> Actions
+                        </th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-white divide-opacity-10">
+                    <!-- DataTables will populate this -->
+                </tbody>
+            </table>
         </div>
+    </div>
 
         <!-- Modal -->
         <div id="productModal" class="fixed inset-0 bg-gray-600 bg-opacity-50 hidden overflow-y-auto h-full w-full z-50">
@@ -107,18 +131,48 @@
                 serverSide: false, // Using client-side processing for simplicity with JSON data
                 ajax: "{{ route('products.data') }}",
                 columns: [
-                    { data: 'id', name: 'id' },
+                    { 
+                        data: 'id', 
+                        name: 'id',
+                        render: function(data) {
+                            return '<span class="text-white font-semibold">#' + data + '</span>';
+                        }
+                    },
                     {
                         data: 'image',
                         name: 'image',
                         render: function (data) {
-                            return data ? '<img src="/images/' + data + '" class="w-12 h-12 object-cover rounded">' : 'No Image';
+                            return data ? '<img src="/images/' + data + '" class="w-12 h-12 object-cover rounded shadow-lg">' : '<span class="text-white text-opacity-50">No Image</span>';
                         }
                     },
-                    { data: 'name', name: 'name' },
-                    { data: 'size', name: 'size' },
-                    { data: 'description', name: 'description' },
-                    { data: 'price', name: 'price' },
+                    { 
+                        data: 'name', 
+                        name: 'name',
+                        render: function(data) {
+                            return '<span class="text-white font-medium">' + data + '</span>';
+                        }
+                    },
+                    { 
+                        data: 'size', 
+                        name: 'size',
+                        render: function(data) {
+                            return '<span class="text-white text-opacity-80">' + data + '</span>';
+                        }
+                    },
+                    { 
+                        data: 'description', 
+                        name: 'description',
+                        render: function(data) {
+                            return '<span class="text-white text-opacity-70 text-sm">' + (data || 'N/A') + '</span>';
+                        }
+                    },
+                    { 
+                        data: 'price', 
+                        name: 'price',
+                        render: function(data) {
+                            return '<span class="text-green-300 font-semibold">৳' + parseFloat(data).toFixed(2) + '</span>';
+                        }
+                    },
                     { 
                         data: 'is_active', 
                         name: 'is_active',
@@ -154,8 +208,20 @@
                         searchable: false,
                         render: function (data) {
                             return `
-                                <button onclick="editProduct(${data})" class="text-blue-600 hover:text-blue-900 mr-2">Edit</button>
-                                <button onclick="deleteProduct(${data})" class="text-red-600 hover:text-red-900">Delete</button>
+                                <div class="flex items-center space-x-2">
+                                    <button onclick="editProduct(${data})" 
+                                            class="inline-flex items-center px-3 py-1.5 bg-blue-500 bg-opacity-20 text-blue-300 rounded-lg hover:bg-opacity-30 transition duration-200"
+                                            title="Edit Product">
+                                        <i class="fas fa-edit mr-1"></i>
+                                        <span class="text-xs">Edit</span>
+                                    </button>
+                                    <button onclick="deleteProduct(${data})" 
+                                            class="inline-flex items-center px-3 py-1.5 bg-red-500 bg-opacity-100 text-red-300 rounded-lg hover:bg-opacity-30 transition duration-200"
+                                            title="Delete Product">
+                                        <i class="fas fa-trash-alt mr-1"></i>
+                                        <span class="text-xs">Delete</span>
+                                    </button>
+                                </div>
                             `;
                         }
                     }
