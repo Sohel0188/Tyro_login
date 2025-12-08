@@ -22,7 +22,7 @@
         }
 
         .container {
-            max-width: 1100px;
+            max-width: 1600px;
             margin: 40px auto;
             padding: 0 20px;
             display: flex;
