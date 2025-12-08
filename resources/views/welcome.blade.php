@@ -1,519 +1,582 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Search Page with AJAX Results</title>
-    <!-- Bootstrap 5 CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Font Awesome for icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>Checkout | {{ config('app.name') }}</title>
     <style>
-        :root {
-            --primary-color: #4a6fa5;
-            --secondary-color: #166088;
-            --light-bg: #f8f9fa;
-            --dark-bg: #343a40;
-            --success-color: #28a745;
-        }
-        
-        body {
+        /* [Previous CSS remains largely the same, adding Product Grid Styles] */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f5f7fa;
+        }
+
+        body {
+            background-color: #f4f7f6;
             color: #333;
-            padding-bottom: 40px;
-        }
-        
-        .search-header {
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-            color: white;
-            padding: 3rem 0;
-            margin-bottom: 2rem;
-            border-radius: 0 0 20px 20px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-        }
-        
-        .search-container {
-            max-width: 800px;
-            margin: 0 auto;
-        }
-        
-        .search-box {
-            background: white;
-            border-radius: 10px;
-            padding: 2rem;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
-            margin-bottom: 2rem;
-        }
-        
-        .search-input-group {
-            position: relative;
-        }
-        
-        .search-input-group .form-control {
-            padding-left: 3rem;
-            height: 55px;
-            font-size: 1.1rem;
-            border: 2px solid #e1e5eb;
-            border-radius: 8px;
-        }
-        
-        .search-input-group .form-control:focus {
-            border-color: var(--primary-color);
-            box-shadow: 0 0 0 0.25rem rgba(74, 111, 165, 0.25);
-        }
-        
-        .search-icon {
-            position: absolute;
-            left: 1rem;
-            top: 50%;
-            transform: translateY(-50%);
-            color: #6c757d;
-            font-size: 1.2rem;
-            z-index: 5;
-        }
-        
-        .search-btn {
-            height: 55px;
-            font-weight: 600;
-            padding: 0 2rem;
-            background-color: var(--primary-color);
-            border: none;
-            transition: all 0.3s ease;
-        }
-        
-        .search-btn:hover {
-            background-color: var(--secondary-color);
-            transform: translateY(-2px);
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-        }
-        
-        .results-container {
-            display: none;
-        }
-        
-        .result-card {
-            background: white;
-            border-radius: 10px;
-            padding: 1.5rem;
-            margin-bottom: 1.5rem;
-            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
-            border-left: 4px solid var(--primary-color);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-        
-        .result-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-        }
-        
-        .result-title {
-            color: var(--secondary-color);
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-        }
-        
-        .result-meta {
-            color: #6c757d;
-            font-size: 0.9rem;
-            margin-bottom: 1rem;
-        }
-        
-        .result-content {
-            color: #495057;
             line-height: 1.6;
         }
-        
-        .loading-spinner {
-            display: none;
-            text-align: center;
-            padding: 2rem;
+
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
         }
-        
-        .no-results {
-            display: none;
-            text-align: center;
-            padding: 3rem;
-            background-color: white;
-            border-radius: 10px;
-            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
-        }
-        
-        .result-count {
-            background-color: var(--light-bg);
-            padding: 0.5rem 1rem;
-            border-radius: 20px;
+
+        h2 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: #2c3e50;
             font-weight: 600;
-            color: var(--secondary-color);
-            margin-bottom: 1.5rem;
-            display: inline-block;
         }
-        
-        .search-suggestions {
-            margin-top: 1rem;
+
+        .card {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            padding: 25px;
+            margin-bottom: 20px;
         }
-        
-        .suggestion-tag {
-            display: inline-block;
-            background-color: #e9ecef;
-            padding: 0.3rem 0.8rem;
-            margin: 0.2rem;
-            border-radius: 20px;
-            font-size: 0.9rem;
+
+        .left-section {
+            flex: 1 1 55%;
+            min-width: 300px;
+        }
+
+        .right-section {
+            flex: 1 1 35%;
+            min-width: 300px;
+        }
+
+        .order-summary {
+            position: sticky;
+            top: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #4a5568;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #0f8b3d;
+            box-shadow: 0 0 0 3px rgba(15, 139, 61, 0.1);
+        }
+
+        textarea.form-input {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .shipping-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .radio-label {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: all 0.2s;
         }
-        
-        .suggestion-tag:hover {
-            background-color: var(--primary-color);
-            color: white;
+
+        .radio-label:hover {
+            border-color: #0f8b3d;
+            background-color: #f0fdf4;
         }
-        
-        .recent-searches {
-            margin-top: 2rem;
-            padding-top: 1.5rem;
-            border-top: 1px solid #dee2e6;
+
+        .radio-label input[type="radio"] {
+            margin-right: 12px;
+            accent-color: #0f8b3d;
+            transform: scale(1.2);
         }
-        
-        .recent-search-item {
-            display: inline-block;
-            background-color: #f1f3f5;
-            padding: 0.4rem 1rem;
-            margin: 0.2rem;
-            border-radius: 20px;
-            font-size: 0.9rem;
+
+        .price-tag {
+            font-weight: bold;
+            color: #0f8b3d;
+            margin-left: auto;
+        }
+
+        .product-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .product-img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 8px;
+            background-color: #eee;
+        }
+
+        .product-details {
+            flex: 1;
+        }
+
+        .product-details h3 {
+            font-size: 0.95rem;
+            margin-bottom: 5px;
+            color: #2d3748;
+        }
+
+        .product-meta {
+            font-size: 0.85rem;
+            color: #718096;
+            margin-bottom: 5px;
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .qty-btn {
+            background: #edf2f7;
+            border: none;
+            width: 25px;
+            height: 25px;
+            border-radius: 4px;
             cursor: pointer;
+            font-weight: bold;
         }
-        
-        .recent-search-item:hover {
-            background-color: #e2e6ea;
-        }
-        
-        footer {
-            margin-top: 3rem;
+
+        .qty-input {
+            width: 30px;
             text-align: center;
-            color: #6c757d;
+            border: none;
+            background: transparent;
+            font-weight: 600;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            color: #4a5568;
+        }
+
+        .summary-row.total {
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+            margin-top: 15px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: #2d3748;
+        }
+
+        .cod-message {
+            margin-top: 15px;
+            background: #fff7ed;
+            color: #c2410c;
+            padding: 10px;
+            border-radius: 6px;
+            text-align: center;
+            font-size: 0.9rem;
+            border: 1px solid #ffedd5;
+        }
+
+        .order-btn {
+            width: 100%;
+            padding: 15px;
+            background: #0f8b3d;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        .order-btn:hover {
+            background: #0d7a35;
+        }
+
+        .order-btn:disabled {
+            background: #a0aec0;
+            cursor: not-allowed;
+        }
+
+        /* Product Grid Styles */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .product-card {
+            border: 1px solid #eee;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.2s;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-card.selected {
+            border-color: #0f8b3d;
+            background-color: #f0fdf4;
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+        }
+
+        .product-card-body {
+            padding: 10px;
+        }
+
+        .product-card-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+            line-height: 1.2;
+        }
+
+        .product-card-price {
+            color: #0f8b3d;
+            font-weight: bold;
             font-size: 0.9rem;
         }
-        
+
+        .product-check {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #ddd;
+            transition: all 0.2s;
+        }
+
+        .product-card.selected .product-check {
+            border-color: #0f8b3d;
+            background: #0f8b3d;
+            color: white;
+            display: flex;
+        }
+
         @media (max-width: 768px) {
-            .search-header {
-                padding: 2rem 0;
+            .container {
+                flex-direction: column;
             }
-            
-            .search-box {
-                padding: 1.5rem;
+
+            .left-section,
+            .right-section {
+                flex: 1 1 100%;
             }
-            
-            .search-btn {
-                width: 100%;
-                margin-top: 1rem;
+
+            .order-summary {
+                position: static;
             }
         }
     </style>
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
+
 <body>
-    <!-- Header Section -->
-    <header class="search-header">
-        <div class="container">
-            <h1 class="text-center mb-3"><i class="fas fa-search me-2"></i>Advanced Search</h1>
-            <p class="text-center mb-0">Search through our database using the input field below. Results will appear instantly via AJAX.</p>
-        </div>
-    </header>
-    
-    <!-- Main Container -->
+
     <div class="container">
-        <!-- Search Box -->
-        <div class="search-container">
-            <div class="search-box">
-                <h3 class="mb-4">What are you looking for?</h3>
-                <div class="search-input-group mb-3">
-                    <i class="fas fa-search search-icon"></i>
-                    <input type="text" id="searchInput" class="form-control" placeholder="Enter your search term...">
+        <!-- Left Section -->
+        <div class="left-section">
+            <!-- Products Section -->
+            <div class="card">
+                <h2>আমাদের পণ্যসমূহ</h2>
+                <div class="product-grid">
+                    @foreach($products as $product)
+                        <div class="product-card"
+                            onclick="toggleProduct({{ $product->id }}, '{{ addslashes($product->name) }}', '{{ $product->product_size ?? $product->size }}', {{ $product->price }}, '{{ asset('images/' . $product->image) }}')">
+                            <div class="product-check" id="check-{{ $product->id }}">✓</div>
+                            <img src="{{ asset('images/' . $product->image) }}" alt="{{ $product->name }}"
+                                onerror="this.src='https://placehold.co/150x150/eee/999?text=No+Image'">
+                            <div class="product-card-body">
+                                <div class="product-card-title">{{ $product->name }}</div>
+                                <div class="text-xs text-gray-500 mb-1">{{ $product->size }}</div>
+                                <div class="product-card-price">{{ number_format($product->price, 0) }}৳</div>
+                            </div>
+                        </div>
+                    @endforeach
                 </div>
-                <div class="d-grid gap-2 d-md-flex justify-content-md-end">
-                    <button class="btn search-btn me-md-2" id="searchButton">
-                        <i class="fas fa-search me-2"></i>Search
-                    </button>
-                    <button class="btn btn-outline-secondary" id="clearButton">
-                        <i class="fas fa-times me-2"></i>Clear
-                    </button>
-                </div>
-                
-                <!-- Search Suggestions -->
-                <div class="search-suggestions">
-                    <p class="text-muted mb-2">Try searching for:</p>
-                    <div>
-                        <span class="suggestion-tag" data-search="web development">web development</span>
-                        <span class="suggestion-tag" data-search="responsive design">responsive design</span>
-                        <span class="suggestion-tag" data-search="JavaScript frameworks">JavaScript frameworks</span>
-                        <span class="suggestion-tag" data-search="data visualization">data visualization</span>
-                        <span class="suggestion-tag" data-search="mobile applications">mobile applications</span>
+            </div>
+
+            <!-- Customer Form -->
+            <div class="card">
+                <h2>অর্ডার করতে নিচের ফর্মটি পুরণ করুন</h2>
+                <form id="checkoutForm">
+                    <div class="form-group">
+                        <label class="form-label">আপনার নাম *</label>
+                        <input type="text" id="name" class="form-input" placeholder="আপনার পূর্ণ নাম লিখুন" required>
                     </div>
-                </div>
+
+                    <div class="form-group">
+                        <label class="form-label">মোবাইল নাম্বার *</label>
+                        <input type="tel" id="mobile" class="form-input" placeholder="আপনার মোবাইল নাম্বার" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">সম্পূর্ণ ঠিকানা *</label>
+                        <textarea id="address" class="form-input" placeholder="হাউজ নং, রোড নং, থানা, জেলা"
+                            required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">শিপিং মেথড সিলেক্ট করুন *</label>
+                        <div class="shipping-options">
+                            <label class="radio-label">
+                                <input type="radio" name="shipping" value="80" checked onchange="calculateTotal()">
+                                <span>ঢাকা সিটির ভিতরে</span>
+                                <span class="price-tag">৮০.০০৳</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="shipping" value="150" onchange="calculateTotal()">
+                                <span>ঢাকা সিটির বাহিরে</span>
+                                <span class="price-tag">১৫০.০০৳</span>
+                            </label>
+                        </div>
+                    </div>
+                </form>
             </div>
-            
-            <!-- Recent Searches -->
-            <div class="recent-searches">
-                <h6 class="mb-3">Recent Searches:</h6>
-                <div id="recentSearchesList">
-                    <!-- Recent searches will be added here dynamically -->
-                </div>
+        </div>
+
+        <!-- Right Section (Order Summary) -->
+        <div class="right-section card order-summary">
+            <h2>অর্ডার সামারি</h2>
+            <div id="cartItems">
+                <!-- Dynamic Cart Items -->
+                <div class="text-center text-gray-500 py-4" id="emptyCartMsg">কোন পণ্য নির্বাচন করা হয়নি</div>
             </div>
-            
-            <!-- Loading Spinner -->
-            <div class="loading-spinner" id="loadingSpinner">
-                <div class="spinner-border text-primary" role="status">
-                    <span class="visually-hidden">Loading...</span>
-                </div>
-                <p class="mt-3">Searching our database...</p>
+
+            <div class="summary-row" style="margin-top: 20px;">
+                <span>সাবটোটাল</span>
+                <span><span id="subtotal">0</span>.০০৳</span>
             </div>
-            
-            <!-- Results Container -->
-            <div id="resultsContainer" class="results-container">
-                <div class="d-flex justify-content-between align-items-center mb-4">
-                    <h3>Search Results</h3>
-                    <span class="result-count" id="resultCount">0 results</span>
-                </div>
-                <div id="resultsList">
-                    <!-- Results will be inserted here -->
-                </div>
+            <div class="summary-row">
+                <span>ডেলিভারি চার্জ</span>
+                <span><span id="shippingCharge">80</span>.০০৳</span>
             </div>
-            
-            <!-- No Results Message -->
-            <div class="no-results" id="noResultsMessage">
-                <i class="fas fa-search fa-3x mb-3 text-muted"></i>
-                <h4>No results found</h4>
-                <p class="text-muted">Try different keywords or check your spelling.</p>
+            <div class="summary-row total">
+                <span>সর্বমোট</span>
+                <span><span id="total">80</span>.০০৳</span>
             </div>
+
+            <div class="cod-message">
+                ক্যাশ অন ডেলিভারি (পণ্য হাতে পেয়ে মূল্য পরিশোধ করুন)
+            </div>
+
+            <button type="button" class="order-btn" onclick="placeOrder()">অর্ডার করুন</button>
         </div>
     </div>
-    
-    <!-- Footer -->
-    <footer class="container mt-5">
-        <p>Search Page with AJAX Results &copy; 2023 | Built with Bootstrap 5 & jQuery</p>
-    </footer>
 
-    <!-- Bootstrap JS Bundle with Popper -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
-    <!-- jQuery -->
-    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
-    
     <script>
-        $(document).ready(function() {
-            // Sample data for search results
-            const sampleData = [
-                {
-                    id: 1,
-                    title: "Introduction to Web Development",
-                    content: "Web development is the work involved in developing a website for the Internet or an intranet. It can range from developing a simple single static page to complex web applications.",
-                    category: "Web Development",
-                    date: "2023-10-15",
-                    author: "John Doe"
-                },
-                {
-                    id: 2,
-                    title: "Responsive Design Principles",
-                    content: "Responsive web design makes web pages render well on a variety of devices and window or screen sizes. It uses flexible layouts, flexible images, and CSS media queries.",
-                    category: "Design",
-                    date: "2023-09-22",
-                    author: "Jane Smith"
-                },
-                {
-                    id: 3,
-                    title: "JavaScript Frameworks Comparison",
-                    content: "There are many JavaScript frameworks available today, each with its own strengths. React, Angular, and Vue.js are among the most popular for building interactive user interfaces.",
-                    category: "JavaScript",
-                    date: "2023-08-30",
-                    author: "Alex Johnson"
-                },
-                {
-                    id: 4,
-                    title: "Data Visualization with D3.js",
-                    content: "D3.js is a JavaScript library for producing dynamic, interactive data visualizations in web browsers. It makes use of HTML, SVG, and CSS to bring data to life.",
-                    category: "Data Science",
-                    date: "2023-10-05",
-                    author: "Sam Wilson"
-                },
-                {
-                    id: 5,
-                    title: "Building Mobile Applications with React Native",
-                    content: "React Native is an open-source UI software framework used to develop applications for Android, iOS, and other platforms. It allows developers to use React along with native platform capabilities.",
-                    category: "Mobile Development",
-                    date: "2023-09-12",
-                    author: "Maria Garcia"
-                },
-                {
-                    id: 6,
-                    title: "CSS Grid vs Flexbox",
-                    content: "CSS Grid Layout and Flexbox are both CSS layout modules that can be used to create complex web layouts. While Flexbox is designed for one-dimensional layouts, Grid is designed for two-dimensional layouts.",
-                    category: "CSS",
-                    date: "2023-07-18",
-                    author: "Robert Chen"
-                },
-                {
-                    id: 7,
-                    title: "Backend Development with Node.js",
-                    content: "Node.js is a JavaScript runtime built on Chrome's V8 JavaScript engine. It allows developers to use JavaScript for server-side scripting and running backend services.",
-                    category: "Backend Development",
-                    date: "2023-10-28",
-                    author: "Lisa Wang"
-                },
-                {
-                    id: 8,
-                    title: "Progressive Web Apps (PWA)",
-                    content: "Progressive Web Apps are web applications that are regular web pages but can appear to the user like traditional applications. They work offline, can be installed on device home screens, and send push notifications.",
-                    category: "Web Development",
-                    date: "2023-08-05",
-                    author: "David Miller"
-                }
-            ];
-            
-            // Recent searches from localStorage
-            let recentSearches = JSON.parse(localStorage.getItem('recentSearches')) || [];
-            
-            // Display recent searches
-            function displayRecentSearches() {
-                const recentSearchesList = $('#recentSearchesList');
-                recentSearchesList.empty();
-                
-                // Show only the last 5 searches
-                const lastFiveSearches = recentSearches.slice(0, 5);
-                
-                lastFiveSearches.forEach(searchTerm => {
-                    recentSearchesList.append(
-                        `<span class="recent-search-item" data-search="${searchTerm}">${searchTerm}</span>`
-                    );
-                });
+        let cart = {}; // Object to store selected items: { id: { qty: 1, price: 100, name: '', ... } }
+
+        function toggleProduct(id, name, size, price, image) {
+            if (cart[id]) {
+                // If already in cart, remove it
+                delete cart[id];
+                document.getElementById(`check-${id}`).parentNode.classList.remove('selected');
+                document.getElementById(`check-${id}`).style.display = 'none';
+            } else {
+                // Add to cart
+                cart[id] = {
+                    id: id,
+                    name: name,
+                    size: size,
+                    price: price,
+                    image: image,
+                    qty: 1
+                };
+                document.getElementById(`check-${id}`).parentNode.classList.add('selected');
+                document.getElementById(`check-${id}`).style.display = 'flex';
             }
-            
-            // Initialize recent searches display
-            displayRecentSearches();
-            
-            // Search function
-            function performSearch(searchTerm) {
-                // Show loading spinner
-                $('#loadingSpinner').show();
-                $('#resultsContainer').hide();
-                $('#noResultsMessage').hide();
-                
-                // Simulate AJAX delay
-                setTimeout(function() {
-                    // Filter sample data based on search term
-                    const filteredResults = sampleData.filter(item => {
-                        const searchText = searchTerm.toLowerCase();
-                        return (
-                            item.title.toLowerCase().includes(searchText) ||
-                            item.content.toLowerCase().includes(searchText) ||
-                            item.category.toLowerCase().includes(searchText) ||
-                            item.author.toLowerCase().includes(searchText)
-                        );
-                    });
-                    
-                    // Hide loading spinner
-                    $('#loadingSpinner').hide();
-                    
-                    // Display results
-                    displayResults(filteredResults, searchTerm);
-                    
-                    // Save to recent searches
-                    if (searchTerm.trim() !== '') {
-                        // Remove if already exists
-                        recentSearches = recentSearches.filter(term => term !== searchTerm);
-                        // Add to beginning
-                        recentSearches.unshift(searchTerm);
-                        // Keep only last 10 searches
-                        if (recentSearches.length > 10) {
-                            recentSearches = recentSearches.slice(0, 10);
-                        }
-                        
-                        // Save to localStorage
-                        localStorage.setItem('recentSearches', JSON.stringify(recentSearches));
-                        displayRecentSearches();
+            renderCart();
+        }
+
+        function updateQty(id, change) {
+            if (!cart[id]) return;
+
+            let newQty = cart[id].qty + change;
+            if (newQty < 1) {
+                // Remove item if quantity becomes 0? Or just keep at 1?
+                // Usually keeping at 1 is safer for UX unless explicit remove button
+                // If user wants to remove, they can uncheck product.
+                return;
+            }
+            cart[id].qty = newQty;
+            renderCart();
+        }
+
+        function renderCart() {
+            const container = document.getElementById('cartItems');
+            container.innerHTML = '';
+
+            if (Object.keys(cart).length === 0) {
+                document.getElementById('emptyCartMsg').style.display = 'block';
+                calculateTotal();
+                return;
+            }
+
+            for (let id in cart) {
+                let item = cart[id];
+                let html = `
+                <div class="product-item">
+                    <img src="${item.image}" alt="${item.name}" class="product-img">
+                    <div class="product-details">
+                        <h3>${item.name}</h3>
+                        ${item.size ? `<div class="product-meta">Size: ${item.size}</div>` : ''}
+                        <div class="quantity-control">
+                            <button type="button" class="qty-btn" onclick="updateQty(${id}, -1)">-</button>
+                            <input type="text" value="${item.qty}" class="qty-input" readonly>
+                            <button type="button" class="qty-btn" onclick="updateQty(${id}, 1)">+</button>
+                        </div>
+                    </div>
+                    <div style="font-weight:bold;">${item.price * item.qty}৳</div>
+                </div>
+            `;
+                container.innerHTML += html;
+            }
+            calculateTotal();
+        }
+
+        function calculateTotal() {
+            let subtotal = 0;
+            for (let id in cart) {
+                subtotal += cart[id].price * cart[id].qty;
+            }
+
+            let shipping = 0;
+            const radios = document.getElementsByName('shipping');
+            for (let radio of radios) {
+                if (radio.checked) {
+                    shipping = parseInt(radio.value);
+                    break;
+                }
+            }
+
+            document.getElementById('subtotal').innerText = subtotal;
+            document.getElementById('shippingCharge').innerText = shipping;
+            document.getElementById('total').innerText = subtotal + shipping;
+        }
+
+        function placeOrder() {
+            const name = document.getElementById('name').value;
+            const mobile = document.getElementById('mobile').value;
+            const address = document.getElementById('address').value;
+
+            if (!name || !mobile || !address) {
+                Swal.fire('Error', 'অনুগ্রহ করে নাম, মোবাইল নাম্বার এবং ঠিকানা দিন।', 'error');
+                return;
+            }
+
+            if (Object.keys(cart).length === 0) {
+                Swal.fire('Error', 'অনুগ্রহ করে অন্তত একটি পণ্য নির্বাচন করুন।', 'error');
+                return;
+            }
+
+            let shippingCost = 0;
+            let shippingMethod = '';
+            const radios = document.getElementsByName('shipping');
+            for (let radio of radios) {
+                if (radio.checked) {
+                    shippingCost = parseInt(radio.value);
+                    shippingMethod = radio.nextElementSibling.innerText;
+                    break;
+                }
+            }
+
+            const orderData = {
+                customer_name: name,
+                customer_phone: mobile,
+                customer_address: address,
+                shipping_method: shippingMethod,
+                shipping_cost: shippingCost,
+                items: Object.values(cart)
+            };
+
+            // AJAX Submission
+            fetch('/order/store', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+                },
+                body: JSON.stringify(orderData)
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        Swal.fire({
+                            title: 'ধন্যবাদ!',
+                            text: 'আপনার অর্ডারটি সফলভাবে গ্রহণ করা হয়েছে। অর্ডার আইডি: #' + data.order_id,
+                            icon: 'success'
+                        }).then(() => {
+                            location.reload();
+                        });
+                    } else {
+                        Swal.fire('Error', 'অর্ডার প্লেস করতে সমস্যা হয়েছে।', 'error');
                     }
-                }, 800); // Simulate network delay
-            }
-            
-            // Display search results
-            function displayResults(results, searchTerm) {
-                const resultsList = $('#resultsList');
-                resultsList.empty();
-                
-                if (results.length > 0) {
-                    // Update result count
-                    $('#resultCount').text(`${results.length} result${results.length !== 1 ? 's' : ''} for "${searchTerm}"`);
-                    
-                    // Add results to the page
-                    results.forEach(result => {
-                        const resultElement = `
-                            <div class="result-card">
-                                <h4 class="result-title">${result.title}</h4>
-                                <div class="result-meta">
-                                    <span class="me-3"><i class="fas fa-tag me-1"></i> ${result.category}</span>
-                                    <span class="me-3"><i class="fas fa-user me-1"></i> ${result.author}</span>
-                                    <span><i class="fas fa-calendar me-1"></i> ${result.date}</span>
-                                </div>
-                                <div class="result-content">
-                                    ${result.content}
-                                </div>
-                            </div>
-                        `;
-                        resultsList.append(resultElement);
-                    });
-                    
-                    $('#resultsContainer').show();
-                    $('#noResultsMessage').hide();
-                } else {
-                    $('#resultsContainer').hide();
-                    $('#noResultsMessage').show();
-                }
-            }
-            
-            // Search button click event
-            $('#searchButton').click(function() {
-                const searchTerm = $('#searchInput').val().trim();
-                
-                if (searchTerm === '') {
-                    $('#searchInput').focus();
-                    return;
-                }
-                
-                performSearch(searchTerm);
-            });
-            
-            // Enter key event in search input
-            $('#searchInput').keypress(function(e) {
-                if (e.which === 13) { // Enter key
-                    $('#searchButton').click();
-                }
-            });
-            
-            // Clear button click event
-            $('#clearButton').click(function() {
-                $('#searchInput').val('');
-                $('#resultsContainer').hide();
-                $('#noResultsMessage').hide();
-                $('#loadingSpinner').hide();
-                $('#searchInput').focus();
-            });
-            
-            // Suggestion tag click event
-            $('.suggestion-tag').click(function() {
-                const searchTerm = $(this).data('search');
-                $('#searchInput').val(searchTerm);
-                performSearch(searchTerm);
-            });
-            
-            // Recent search item click event
-            $(document).on('click', '.recent-search-item', function() {
-                const searchTerm = $(this).data('search');
-                $('#searchInput').val(searchTerm);
-                performSearch(searchTerm);
-            });
-            
-            // Perform a default search on page load
-            performSearch("web development");
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    Swal.fire('Error', 'Something went wrong.', 'error');
+                });
+        }
+        // Initialize Cart
+        document.addEventListener('DOMContentLoaded', function () {
+            @foreach($products as $product)
+                @if($product->is_default)
+                    toggleProduct({{ $product->id }}, '{{ $product->name }}', '{{ $product->size }}', {{ $product->price }}, '{{ $product->image }}');
+                @endif
+            @endforeach
         });
+
     </script>
 </body>
+
 </html>
