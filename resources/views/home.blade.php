@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,15 +9,17 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <link rel="stylesheet" href="{{ asset('assets/css/frontend/style.css') }}">
 
-  
+
 </head>
+
 <body>
     <!-- Navigation -->
-    <nav class="navbar" id="navbar">
+    {{-- <nav class="navbar" id="navbar">
         <div class="container">
             <div class="nav-content">
                 <div class="logo-section">
@@ -34,7 +37,7 @@
                     @auth
                         <a href="{{ route('dashboard') }}" class="btn btn-primary">Dashboard</a>
                     @else
-                        @if(Route::has('login'))
+                        @if (Route::has('login'))
                             <a href="{{ route('login') }}" class="btn btn-primary">Login</a>
                         @endif
                     @endauth
@@ -44,17 +47,17 @@
                 </button>
             </div>
         </div>
-    </nav>
+    </nav> --}}
 
     <!-- Hero Section -->
     <section class="hero" id="home">
         <div class="container">
             <div class="hero-badge">
-                <i class="fas fa-star"></i> အိမ်တွင်းအလှဆင်ခြင်းနှင့် ပရိဘောဂများအတွက် သင့်အတွက် အကောင်းဆုံးရွေးချယ်မှု
+                <i class="fas fa-star"></i>Transform Your Space Into Something Beautiful
             </div>
             <h1 class="hero-title">Transform Your Space Into Something Beautiful</h1>
             <p class="hero-subtitle">
-                Discover premium furniture and interior design solutions that bring your dream home to life. 
+                Discover premium furniture and interior design solutions that bring your dream home to life.
                 Quality craftsmanship meets modern elegance.
             </p>
             <a href="#order" class="btn btn-primary">Order Now</a>
@@ -67,42 +70,48 @@
             <h2 class="section-title">Featured Collections</h2>
             <div class="showcase-grid">
                 <div class="showcase-card">
-                    <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&h=400&fit=crop" alt="Living Room" class="showcase-image">
+                    <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&h=400&fit=crop"
+                        alt="Living Room" class="showcase-image">
                     <div class="showcase-info">
                         <h3 class="showcase-title">Modern Living Room</h3>
                         <p class="showcase-desc">Contemporary designs for comfortable living spaces</p>
                     </div>
                 </div>
                 <div class="showcase-card">
-                    <img src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=600&h=400&fit=crop" alt="Office Space" class="showcase-image">
+                    <img src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=600&h=400&fit=crop"
+                        alt="Office Space" class="showcase-image">
                     <div class="showcase-info">
                         <h3 class="showcase-title">Office Solutions</h3>
                         <p class="showcase-desc">Professional workspace furniture and decor</p>
                     </div>
                 </div>
                 <div class="showcase-card">
-                    <img src="https://images.unsplash.com/photo-1540518614846-7eded433c457?w=600&h=400&fit=crop" alt="Bedroom" class="showcase-image">
+                    <img src="https://images.unsplash.com/photo-1540518614846-7eded433c457?w=600&h=400&fit=crop"
+                        alt="Bedroom" class="showcase-image">
                     <div class="showcase-info">
                         <h3 class="showcase-title">Bedroom Essentials</h3>
                         <p class="showcase-desc">Create your perfect sanctuary for rest</p>
                     </div>
                 </div>
                 <div class="showcase-card">
-                    <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=600&h=400&fit=crop" alt="Decor" class="showcase-image">
+                    <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=600&h=400&fit=crop"
+                        alt="Decor" class="showcase-image">
                     <div class="showcase-info">
                         <h3 class="showcase-title">Decorative Pieces</h3>
                         <p class="showcase-desc">Unique accents to personalize your space</p>
                     </div>
                 </div>
                 <div class="showcase-card">
-                    <img src="https://images.unsplash.com/photo-1567016432779-094069958ea5?w=600&h=400&fit=crop" alt="Modern Room" class="showcase-image">
+                    <img src="https://images.unsplash.com/photo-1567016432779-094069958ea5?w=600&h=400&fit=crop"
+                        alt="Modern Room" class="showcase-image">
                     <div class="showcase-info">
                         <h3 class="showcase-title">Minimalist Design</h3>
                         <p class="showcase-desc">Clean lines and functional beauty</p>
                     </div>
                 </div>
                 <div class="showcase-card">
-                    <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=600&h=400&fit=crop" alt="Lighting" class="showcase-image">
+                    <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=600&h=400&fit=crop"
+                        alt="Lighting" class="showcase-image">
                     <div class="showcase-info">
                         <h3 class="showcase-title">Lighting Solutions</h3>
                         <p class="showcase-desc">Illuminate your space with style</p>
@@ -120,31 +129,21 @@
                     </li>
                     <li>
                         <i class="fas fa-check-circle"></i>
-                        <span>အရည်အသွေးမြင့် ပရိဘောဂများ ရောင်းချခြင်း</span>
+                        <span>အိမ်တွင်းအလှဆင်ခြင်းအတွက် ပရော်ဖက်ရှင်နယ် အကြံပြုချက်များ</span>
                     </li>
                     <li>
                         <i class="fas fa-check-circle"></i>
-                        <span>အိမ်သို့ အခမဲ့ ပို့ဆောင်ပေးခြင်း (ရန်ကုန်မြို့တွင်း)</span>
+                        <span>အိမ်တွင်းအလှဆင်ခြင်းအတွက် ပရော်ဖက်ရှင်နယ် အကြံပြုချက်များ</span>
                     </li>
-                    <li>
-                        <i class="fas fa-check-circle"></i>
-                        <span>ထည့်သွင်းတပ်ဆင်ပေးခြင်း ဝန်ဆောင်မှု</span>
-                    </li>
-                    <li>
-                        <i class="fas fa-check-circle"></i>
-                        <span>အာမခံချက်ပါဝင်သော ထုတ်ကုန်များ</span>
-                    </li>
-                    <li>
-                        <i class="fas fa-check-circle"></i>
-                        <span>စိတ်ကြိုက် ဒီဇိုင်းပြုလုပ်ပေးခြင်း</span>
-                    </li>
+                   
                 </ul>
             </div>
 
             <!-- Featured Section -->
             <div class="featured-section">
                 <div class="featured-image">
-                    <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=500&h=600&fit=crop" alt="Featured">
+                    <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=500&h=600&fit=crop"
+                        alt="Featured">
                 </div>
                 <div class="featured-grid">
                     <div class="featured-box">View More</div>
@@ -164,7 +163,7 @@
             <h2 class="section-title">
                 <i class="fas fa-shopping-cart"></i> আমাদের পণ্যসমূহ - অর্ডার করুন
             </h2>
-            
+
             <div class="order-container">
                 <!-- Left Section -->
                 <div class="order-left">
@@ -174,7 +173,7 @@
                             <i class="fas fa-shopping-bag"></i> পণ্য নির্বাচন করুন
                         </h2>
                         <div class="product-grid">
-                            @foreach($products as $product)
+                            @foreach ($products as $product)
                             <div class="product-card" 
                                  onclick="toggleProduct({{ $product->id }}, '{{ addslashes($product->name) }}', '{{ $product->product_size ?? $product->size }}', {{ $product->price }}, '{{ asset('images/' . $product->image) }}')">
                                 <div class="product-check" id="check-{{ $product->id }}">✓</div>
@@ -189,7 +188,7 @@
                             </div>
                             @endforeach
                         </div>
-                    </div>
+                    </div> 
 
                     <!-- Customer Form -->
                     <div class="card">
@@ -201,14 +200,16 @@
                                 <label class="form-label">
                                     <i class="fas fa-user"></i> আপনার নাম *
                                 </label>
-                                <input type="text" id="name" class="form-input" placeholder="আপনার পূর্ণ নাম লিখুন" required>
+                                <input type="text" id="name" class="form-input"
+                                    placeholder="আপনার পূর্ণ নাম লিখুন" required>
                             </div>
 
                             <div class="form-group">
                                 <label class="form-label">
                                     <i class="fas fa-phone"></i> মোবাইল নাম্বার *
                                 </label>
-                                <input type="tel" id="mobile" class="form-input" placeholder="আপনার মোবাইল নাম্বার" required>
+                                <input type="tel" id="mobile" class="form-input"
+                                    placeholder="আপনার মোবাইল নাম্বার" required>
                             </div>
 
                             <div class="form-group">
@@ -225,14 +226,16 @@
                                 <div class="shipping-options">
                                     <label class="radio-label">
                                         <div>
-                                            <input type="radio" name="shipping" value="80" checked onchange="calculateTotal()">
+                                            <input type="radio" name="shipping" value="80" checked
+                                                onchange="calculateTotal()">
                                             <span>ঢাকা সিটির ভিতরে</span>
                                         </div>
                                         <span class="price-tag">80.00৳</span>
                                     </label>
                                     <label class="radio-label">
                                         <div>
-                                            <input type="radio" name="shipping" value="150" onchange="calculateTotal()">
+                                            <input type="radio" name="shipping" value="150"
+                                                onchange="calculateTotal()">
                                             <span>ঢাকা সিটির বাহিরে</span>
                                         </div>
                                         <span class="price-tag">150.00৳</span>
@@ -248,7 +251,7 @@
                     <h2>
                         <i class="fas fa-receipt"></i> অর্ডার সামারি
                     </h2>
-                    
+
                     <div id="cartItems">
                         <div class="text-center text-gray-500 py-4" id="emptyCartMsg">
                             কোন পণ্য নির্বাচন করা হয়নি
@@ -286,15 +289,17 @@
             <h2 class="comparison-title">
                 ကျွန်ုပ်တို့၏ ထုတ်ကုန်များကို အသုံးပြုခြင်းဖြင့် သင့်အိမ်ကို ပိုမိုလှပစေပါ
             </h2>
-            
+
             <div class="comparison-grid">
                 <div class="comparison-card">
                     <h4><i class="fas fa-times-circle" style="color: #e74c3c;"></i> အရင်က</h4>
-                    <img src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=500&h=400&fit=crop" alt="Before">
+                    <img src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=500&h=400&fit=crop"
+                        alt="Before">
                 </div>
                 <div class="comparison-card">
                     <h4><i class="fas fa-check-circle" style="color: #27ae60;"></i> အခုက</h4>
-                    <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=500&h=400&fit=crop" alt="After">
+                    <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=500&h=400&fit=crop"
+                        alt="After">
                 </div>
             </div>
 
@@ -318,42 +323,48 @@
                         <i class="fas fa-gem"></i>
                     </div>
                     <h3 class="feature-title">Premium Quality</h3>
-                    <p class="feature-desc">အရည်အသွေးမြင့် ပစ္စည်းများကို တင်သွင်းရောင်းချခြင်း - ကျွန်ုပ်တို့သည် အရည်အသွေးကောင်းမွန်သော ပစ္စည်းများကိုသာ ရွေးချယ်ပြီး ရောင်းချပါသည်။</p>
+                    <p class="feature-desc">အရည်အသွေးမြင့် ပစ္စည်းများကို တင်သွင်းရောင်းချခြင်း - ကျွန်ုပ်တို့သည်
+                        အရည်အသွေးကောင်းမွန်သော ပစ္စည်းများကိုသာ ရွေးချယ်ပြီး ရောင်းချပါသည်။</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon">
                         <i class="fas fa-users"></i>
                     </div>
                     <h3 class="feature-title">Expert Team</h3>
-                    <p class="feature-desc">ပရော်ဖက်ရှင်နယ် ဒီဇိုင်းနာများ - ကျွန်ုပ်တို့တွင် အတွေ့အကြုံရှိသော ဒီဇိုင်းနာများက သင့်အိမ်အတွက် အကောင်းဆုံး ဒီဇိုင်းများကို ပြုလုပ်ပေးပါမည်။</p>
+                    <p class="feature-desc">ပရော်ဖက်ရှင်နယ် ဒီဇိုင်းနာများ - ကျွန်ုပ်တို့တွင် အတွေ့အကြုံရှိသော
+                        ဒီဇိုင်းနာများက သင့်အိမ်အတွက် အကောင်းဆုံး ဒီဇိုင်းများကို ပြုလုပ်ပေးပါမည်။</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon">
                         <i class="fas fa-comments"></i>
                     </div>
                     <h3 class="feature-title">Free Consultation</h3>
-                    <p class="feature-desc">အခမဲ့ တိုင်ပင်ဆွေးနွေးခြင်း - သင့်အိမ်အတွက် မည်သည့်ပုံစံ သင့်တော်မည်ကို အခမဲ့ တိုင်ပင်ဆွေးနွေးနိုင်ပါသည်။</p>
+                    <p class="feature-desc">အခမဲ့ တိုင်ပင်ဆွေးနွေးခြင်း - သင့်အိမ်အတွက် မည်သည့်ပုံစံ သင့်တော်မည်ကို
+                        အခမဲ့ တိုင်ပင်ဆွေးနွေးနိုင်ပါသည်။</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon">
                         <i class="fas fa-shipping-fast"></i>
                     </div>
                     <h3 class="feature-title">Fast Delivery</h3>
-                    <p class="feature-desc">အမြန်ဆုံး ပို့ဆောင်ခြင်း - မှာယူပြီးသည်နှင့် အမြန်ဆုံး ပို့ဆောင်ပေးပါမည်။</p>
+                    <p class="feature-desc">အမြန်ဆုံး ပို့ဆောင်ခြင်း - မှာယူပြီးသည်နှင့် အမြန်ဆုံး ပို့ဆောင်ပေးပါမည်။
+                    </p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon">
                         <i class="fas fa-shield-alt"></i>
                     </div>
                     <h3 class="feature-title">Warranty Included</h3>
-                    <p class="feature-desc">ပြီးပြည့်စုံသော အာမခံချက် - ကျွန်ုပ်တို့၏ ထုတ်ကုန်များတွင် အာမခံချက်ပါဝင်ပါသည်။</p>
+                    <p class="feature-desc">ပြီးပြည့်စုံသော အာမခံချက် - ကျွန်ုပ်တို့၏ ထုတ်ကုန်များတွင်
+                        အာမခံချက်ပါဝင်ပါသည်။</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon">
                         <i class="fas fa-tools"></i>
                     </div>
                     <h3 class="feature-title">Installation Service</h3>
-                    <p class="feature-desc">ထည့်သွင်းတပ်ဆင်ပေးခြင်း ဝန်ဆောင်မှု - ပရော်ဖက်ရှင်နယ် တပ်ဆင်မှုဖြင့် စိတ်ချရပါသည်။</p>
+                    <p class="feature-desc">ထည့်သွင်းတပ်ဆင်ပေးခြင်း ဝန်ဆောင်မှု - ပရော်ဖက်ရှင်နယ် တပ်ဆင်မှုဖြင့်
+                        စိတ်ချရပါသည်။</p>
                 </div>
             </div>
         </div>
@@ -366,11 +377,13 @@
             <div class="phone-grid">
                 <div class="phone-card">
                     <h4><i class="fab fa-apple"></i> iOS အတွက်</h4>
-                    <img src="https://via.placeholder.com/280x560/ffffff/667eea?text=iOS+App+Preview" alt="iOS App" class="phone-mockup-img">
+                    <img src="https://via.placeholder.com/280x560/ffffff/667eea?text=iOS+App+Preview" alt="iOS App"
+                        class="phone-mockup-img">
                 </div>
                 <div class="phone-card">
                     <h4><i class="fab fa-android"></i> Android အတွက်</h4>
-                    <img src="https://via.placeholder.com/280x560/ffffff/667eea?text=Android+App+Preview" alt="Android App" class="phone-mockup-img">
+                    <img src="https://via.placeholder.com/280x560/ffffff/667eea?text=Android+App+Preview"
+                        alt="Android App" class="phone-mockup-img">
                 </div>
             </div>
             <div class="app-badges">
@@ -395,7 +408,7 @@
         <div class="container">
             <h2><i class="fas fa-phone-alt"></i> ယခုပဲ ဆက်သွယ်ပါ</h2>
             <p>သင့်အိမ်ကို လှပစေရန် ကျွန်ုပ်တို့နှင့် ဆက်သွယ်ပါ</p>
-            
+
             <div class="social-icons">
                 <a href="#" class="social-icon" title="Facebook">
                     <i class="fab fa-facebook-f"></i>
@@ -423,7 +436,7 @@
 
         function toggleProduct(id, name, size, price, image) {
             console.log('Toggle Product:', id, name, price); // Debug log
-            
+
             if (cart[id]) {
                 // Remove from cart
                 delete cart[id];
@@ -442,25 +455,25 @@
                 document.getElementById(`check-${id}`).parentNode.classList.add('selected');
                 document.getElementById(`check-${id}`).style.display = 'flex';
             }
-            
+
             console.log('Cart after toggle:', cart); // Debug log
             renderCart();
         }
 
         function updateQty(id, change) {
             console.log('Update Qty:', id, change); // Debug log
-            
+
             if (!cart[id]) {
                 console.log('Product not in cart!');
                 return;
             }
-            
+
             let newQty = cart[id].qty + change;
             if (newQty < 1) {
                 console.log('Quantity cannot be less than 1');
                 return;
             }
-            
+
             cart[id].qty = newQty;
             console.log('Cart after qty update:', cart); // Debug log
             renderCart();
@@ -468,15 +481,15 @@
 
         function renderCart() {
             console.log('Rendering cart...', cart); // Debug log
-            
+
             const container = document.getElementById('cartItems');
             const emptyMsg = document.getElementById('emptyCartMsg');
-            
+
             if (!container) {
                 console.error('Cart container not found!');
                 return;
             }
-            
+
             // Clear existing content except empty message
             const items = container.querySelectorAll('.product-item');
             items.forEach(item => item.remove());
@@ -493,7 +506,7 @@
             for (let id in cart) {
                 let item = cart[id];
                 let itemTotal = (item.price * item.qty).toFixed(0);
-                
+
                 let productDiv = document.createElement('div');
                 productDiv.className = 'product-item';
                 productDiv.innerHTML = `
@@ -517,7 +530,7 @@
 
         function calculateTotal() {
             let subtotal = 0;
-            
+
             for (let id in cart) {
                 let itemPrice = parseFloat(cart[id].price);
                 let itemQty = parseInt(cart[id].qty);
@@ -587,43 +600,43 @@
 
             // AJAX Submission
             fetch('/order/store', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
-                },
-                body: JSON.stringify(orderData)
-            })
-            .then(response => response.json())
-            .then(data => {
-                if (data.success) {
-                    Swal.fire({
-                        title: 'ধন্যবাদ!',
-                        text: 'আপনার অর্ডারটি সফলভাবে গ্রহণ করা হয়েছে।',
-                        icon: 'success',
-                        confirmButtonColor: '#2d5f4f'
-                    }).then(() => {
-                        location.reload();
-                    });
-                } else {
-                    Swal.fire('Error', 'অর্ডার প্লেস করতে সমস্যা হয়েছে।', 'error');
-                }
-            })
-            .catch(error => {
-                console.error('Error:', error);
-                Swal.fire('Error', 'Something went wrong.', 'error');
-            });
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+                    },
+                    body: JSON.stringify(orderData)
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        Swal.fire({
+                            title: 'ধন্যবাদ!',
+                            text: 'আপনার অর্ডারটি সফলভাবে গ্রহণ করা হয়েছে।',
+                            icon: 'success',
+                            confirmButtonColor: '#2d5f4f'
+                        }).then(() => {
+                            location.reload();
+                        });
+                    } else {
+                        Swal.fire('Error', 'অর্ডার প্লেস করতে সমস্যা হয়েছে।', 'error');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    Swal.fire('Error', 'Something went wrong.', 'error');
+                });
         }
 
         // Initialize Cart with default products
-        document.addEventListener('DOMContentLoaded', function () {
-            @foreach($products as $product)
-                @if($product->is_default)
+        document.addEventListener('DOMContentLoaded', function() {
+            @foreach ($products as $product)
+                @if ($product->is_default)
                     toggleProduct(
-                        {{ $product->id }}, 
-                        '{{ addslashes($product->name) }}', 
-                        '{{ $product->product_size ?? $product->size }}', 
-                        {{ $product->price }}, 
+                        {{ $product->id }},
+                        '{{ addslashes($product->name) }}',
+                        '{{ $product->product_size ?? $product->size }}',
+                        {{ $product->price }},
                         '{{ asset('images/' . $product->image) }}'
                     );
                 @endif
@@ -642,7 +655,7 @@
 
         // Smooth scrolling
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
+            anchor.addEventListener('click', function(e) {
                 e.preventDefault();
                 const target = document.querySelector(this.getAttribute('href'));
                 if (target) {
@@ -657,7 +670,7 @@
         // Mobile menu toggle
         const mobileMenuBtn = document.getElementById('mobileMenuBtn');
         const navLinks = document.querySelector('.nav-links');
-        
+
         mobileMenuBtn.addEventListener('click', function() {
             if (navLinks.style.display === 'flex') {
                 navLinks.style.display = 'none';
@@ -698,4 +711,5 @@
         });
     </script>
 </body>
+
 </html>
